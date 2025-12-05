@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nairobi Event Equipment Rental</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bronze: #CD7F32;
+            --silver: #C0C0C0;
+            --gold: #FFD700;
+            --platinum: #E5E4E2;
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --whatsapp: #25D366;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--secondary);
+        }
+        
+        .whatsapp-btn {
+            background-color: var(--whatsapp);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        /* Event Types */
+        .event-types {
+            padding: 3rem 1rem;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .event-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .event-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .event-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        /* Packages Section */
+        .packages {
+            padding: 3rem 1rem;
+            background-color: #f5f7fa;
+        }
+        
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .package-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .package-header {
+            padding: 1.5rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .bronze .package-header {
+            background-color: var(--bronze);
+        }
+        
+        .silver .package-header {
+            background-color: var(--silver);
+            color: #333;
+        }
+        
+        .gold .package-header {
+            background-color: var(--gold);
+            color: #333;
+        }
+        
+        .platinum .package-header {
+            background-color: var(--platinum);
+            color: #333;
+        }
+        
+        .package-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .attendee-range {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .package-body {
+            padding: 1.5rem;
+        }
+        
+        .package-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .package-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .package-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .package-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .package-features i {
+            color: var(--success);
+        }
+        
+        .package-footer {
+            padding: 0 1.5rem 1.5rem;
+            text-align: center;
+        }
+        
+        .btn-package {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            width: 100%;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-package:hover {
+            background-color: #1a252f;
+        }
+        
+        /* Configuration Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 2rem auto;
+            max-width: 800px;
+            width: 90%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            padding: 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .config-section {
+            margin-bottom: 2rem;
+        }
+        
+        .config-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .config-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .config-option {
+            background-color: var(--light);
+            padding: 1rem;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .config-option label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .config-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .config-option input[type="number"] {
+            width: 70px;
+            padding: 0.3rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .price-summary {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .price-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .modal-footer {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            background-color: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+        
+        /* WhatsApp CTA */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--whatsapp);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 1rem 1.5rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .whatsapp-float {
+                bottom: 1rem;
+                right: 1rem;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .package-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-volume-up"></i>
+                <span>Nairobi Event Sound</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#packages">Packages</a></li>
+                    <li><a href="#events">Event Types</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="whatsapp-btn" id="header-whatsapp">
+                <i class="fab fa-whatsapp"></i> Chat Now
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Professional Event Equipment Rental in Nairobi</h1>
+            <p>Complete sound solutions for graduations, weddings, birthdays, and corporate events. Expert technicians, reliable transport, and transparent pricing.</p>
+            <div class="cta-buttons">
+                <a href="#packages" class="btn btn-primary">
+                    <i class="fas fa-box-open"></i> View Packages
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <i class="fas fa-phone-alt"></i> Get Custom Quote
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Types -->
+    <section class="event-types" id="events">
+        <div class="section-title">
+            <h2>Events We Serve</h2>
+            <p>Perfect solutions for every occasion</p>
+        </div>
+        <div class="event-grid">
+            <div class="event-card">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>Graduations</h3>
+                <p>Crystal clear sound for ceremonies and celebrations</p>
+            </div>
+            <div class="event-card">
+                <i class="fas fa-birthday-cake"></i>
+                <h3>Birthdays</h3>
+                <p>From intimate gatherings to large parties</p>
+            </div>
+            <div class="event-card">
+                <i class="fas fa-ring"></i>
+                <h3>Weddings</h3>
+                <p>Perfect audio for your special day</p>
+            </div>
+            <div class="event-card">
+                <i class="fas fa-briefcase"></i>
+                <h3>Corporate</h3>
+                <p>Professional setups for conferences and events</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="packages" id="packages">
+        <div class="section-title">
+            <h2>Service Packages</h2>
+            <p>Choose a package or customize your own</p>
+        </div>
+        <div class="package-grid">
+            <!-- Bronze Package -->
+            <div class="package-card bronze">
+                <div class="package-header">
+                    <h3>Bronze</h3>
+                    <div class="attendee-range">Up to 100 People</div>
+                </div>
+                <div class="package-body">
+                    <div class="package-price">KSh 13,500</div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> 2 Mid Range Speakers</li>
+                        <li><i class="fas fa-check"></i> Powered Mixer</li>
+                        <li><i class="fas fa-check"></i> 2 Microphones</li>
+                        <li><i class="fas fa-check"></i> Transport in Nairobi</li>
+                        <li><i class="fas fa-check"></i> 1 Technician</li>
+                    </ul>
+                </div>
+                <div class="package-footer">
+                    <button class="btn-package" onclick="configurePackage('bronze')">Customize & Book</button>
+                </div>
+            </div>
+
+            <!-- Silver Package -->
+            <div class="package-card silver">
+                <div class="package-header">
+                    <h3>Silver</h3>
+                    <div class="attendee-range">101-300 People</div>
+                </div>
+                <div class="package-body">
+                    <div class="package-price">KSh 24,000</div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> 2 Mid Range Speakers</li>
+                        <li><i class="fas fa-check"></i> 2 Bass Speakers</li>
+                        <li><i class="fas fa-check"></i> 4 Microphones</li>
+                        <li><i class="fas fa-check"></i> Powered Mixer & Amp</li>
+                        <li><i class="fas fa-check"></i> Transport & Technician</li>
+                    </ul>
+                </div>
+                <div class="package-footer">
+                    <button class="btn-package" onclick="configurePackage('silver')">Customize & Book</button>
+                </div>
+            </div>
+
+            <!-- Gold Package -->
+            <div class="package-card gold">
+                <div class="package-header">
+                    <h3>Gold</h3>
+                    <div class="attendee-range">301-500 People</div>
+                </div>
+                <div class="package-body">
+                    <div class="package-price">KSh 36,500</div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> 2 Mid Range + 2 Monitors</li>
+                        <li><i class="fas fa-check"></i> 2 Bass Speakers</li>
+                        <li><i class="fas fa-check"></i> 4 Microphones</li>
+                        <li><i class="fas fa-check"></i> 24-Channel Mixer</li>
+                        <li><i class="fas fa-check"></i> 2 Technicians + Transport</li>
+                    </ul>
+                </div>
+                <div class="package-footer">
+                    <button class="btn-package" onclick="configurePackage('gold')">Customize & Book</button>
+                </div>
+            </div>
+
+            <!-- Platinum Package -->
+            <div class="package-card platinum">
+                <div class="package-header">
+                    <h3>Platinum</h3>
+                    <div class="attendee-range">500+ People</div>
+                </div>
+                <div class="package-body">
+                    <div class="package-price">KSh 60,500</div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> 4 Linear Array + 4 Mid Range</li>
+                        <li><i class="fas fa-check"></i> 2 Bass + 2 Monitors</li>
+                        <li><i class="fas fa-check"></i> 6-12 Microphones</li>
+                        <li><i class="fas fa-check"></i> Backup Generator</li>
+                        <li><i class="fas fa-check"></i> 2 Technicians + Transport</li>
+                    </ul>
+                </div>
+                <div class="package-footer">
+                    <button class="btn-package" onclick="configurePackage('platinum')">Customize & Book</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Configuration Modal -->
+    <div id="configModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Customize Your Package</h2>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="configContent">
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+                
+                <div class="price-summary">
+                    <h3>Price Summary</h3>
+                    <div id="priceBreakdown">
+                        <!-- Price breakdown will be inserted here -->
+                    </div>
+                    <div class="price-total">
+                        <span>Total:</span>
+                        <span id="totalPrice">KSh 0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="whatsapp-btn" onclick="sendWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Send Quote Request
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+                <p><i class="fas fa-phone"></i> +254 7XX XXX XXX</p>
+                <p><i class="fas fa-envelope"></i> info@nairobieventsound.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#packages">Packages</a></li>
+                    <li><a href="#events">Event Types</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Business Hours</h3>
+                <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
+                <p>Saturday: 9:00 AM - 4:00 PM</p>
+                <p>Sunday: Emergency services only</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Nairobi Event Sound. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/254XXXXXXXXX?text=Hi%20Nairobi%20Event%20Sound,%20I'd%20like%20to%20inquire%20about%20equipment%20rental" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Package configurations and prices
+        const packages = {
+            bronze: {
+                name: "Bronze Package",
+                basePrice: 13500,
+                attendeeRange: "Below 100 people",
+                includes: [
+                    { name: "2 Mid Range Speakers", quantity: 2, price: 2000 },
+                    { name: "Powered Mixer", quantity: 1, price: 2500 },
+                    { name: "Microphones", quantity: 2, price: 500 },
+                    { name: "Transport in Nairobi", quantity: 1, price: 3500 },
+                    { name: "Technician", quantity: 1, price: 2500 }
+                ],
+                options: []
+            },
+            silver: {
+                name: "Silver Package",
+                basePrice: 24000,
+                attendeeRange: "101-300 people",
+                includes: [
+                    { name: "2 Mid Range Speakers", quantity: 2, price: 2000 },
+                    { name: "2 Bass Speakers", quantity: 2, price: 3500 },
+                    { name: "4 Microphones", quantity: 4, price: 500 },
+                    { name: "Powered Mixer", quantity: 1, price: 2500 },
+                    { name: "Amplifier", quantity: 1, price: 2500 },
+                    { name: "Transport in Nairobi", quantity: 1, price: 3500 },
+                    { name: "Technician", quantity: 1, price: 2500 }
+                ],
+                options: []
+            },
+            gold: {
+                name: "Gold Package",
+                basePrice: 36500,
+                attendeeRange: "301-500 people",
+                includes: [
+                    { name: "2 Mid Range Speakers", quantity: 2, price: 2000 },
+                    { name: "2 Monitor Speakers", quantity: 2, price: 2000 },
+                    { name: "2 Bass Speakers", quantity: 2, price: 3500 },
+                    { name: "4 Microphones", quantity: 4, price: 500 },
+                    { name: "2 Amplifiers", quantity: 2, price: 2500 },
+                    { name: "24-Channel Mixer", quantity: 1, price: 4000 },
+                    { name: "Power Sequencer", quantity: 1, price: 1000 },
+                    { name: "Equalizer", quantity: 1, price: 1000 },
+                    { name: "Transport in Nairobi", quantity: 1, price: 3500 },
+                    { name: "Technicians", quantity: 2, price: 2500 }
+                ],
+                options: []
+            },
+            platinum: {
+                name: "Platinum Package",
+                basePrice: 60500,
+                attendeeRange: "501+ people",
+                includes: [
+                    { name: "4 Midrange Linear Array", quantity: 1, price: 12000 },
+                    { name: "2 Bass Speakers", quantity: 2, price: 3500 },
+                    { name: "4 Mid Range Speakers", quantity: 4, price: 2000 },
+                    { name: "2 Monitor Speakers", quantity: 2, price: 2000 },
+                    { name: "Power Sequencer", quantity: 1, price: 1000 },
+                    { name: "2 Amplifiers", quantity: 2, price: 2500 },
+                    { name: "Mixer", quantity: 1, price: 4000 },
+                    { name: "6 Microphones", quantity: 6, price: 500 },
+                    { name: "Transport in Nairobi", quantity: 1, price: 3500 },
+                    { name: "2 Technicians", quantity: 2, price: 2500 },
+                    { name: "Backup Generator", quantity: 1, price: 4000 }
+                ],
+                options: [
+                    { name: "Extra Microphones (6-12 total)", type: "range", min: 6, max: 12, current: 6, price: 500, id: "extraMics" }
+                ]
+            }
+        };
+
+        // Addon options available for all packages
+        const addons = [
+            { name: "Drums with Microphones", price: 5000, id: "drumsWithMics" },
+            { name: "Drums without Microphones", price: 3500, id: "drumsWithoutMics" },
+            { name: "Yamaha MODX8 Keyboard", price: 15000, id: "modx8" },
+            { name: "Roland RD-2000 Keyboard", price: 8000, id: "roland" },
+            { name: "Motif XF8 Keyboard", price: 10000, id: "motif" },
+            { name: "Digital Mixer", price: 15000, id: "digitalMixer" },
+            { name: "Sound Engineer", price: 5000, id: "engineer" },
+            { name: "Bass Combo", price: 3500, id: "bassCombo" },
+            { name: "Solo Combo", price: 3500, id: "soloCombo" },
+            { name: "Bass Guitar", price: 2500, id: "bassGuitar" },
+            { name: "Solo Guitar", price: 2500, id: "soloGuitar" },
+            { name: "Snake Cable", price: 5000, id: "snakeCable" },
+            { name: "Extra Technician", price: 2500, id: "extraTech" },
+            { name: "Backup Generator", price: 4000, id: "extraGenerator" }
+        ];
+
+        // Current configuration state
+        let currentPackage = null;
+        let selectedAddons = {};
+        let extraMics = 0;
+
+        // Open configuration modal
+        function configurePackage(packageId) {
+            currentPackage = packageId;
+            selectedAddons = {};
+            extraMics = 6; // Default for platinum
+            
+            const modal = document.getElementById('configModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const configContent = document.getElementById('configContent');
+            
+            modalTitle.textContent = `Customize ${packages[packageId].name}`;
+            
+            // Build configuration content
+            configContent.innerHTML = `
+                <div class="config-section">
+                    <h3>Package Details</h3>
+                    <p><strong>Attendee Range:</strong> ${packages[packageId].attendeeRange}</p>
+                    <p><strong>Base Price:</strong> KSh ${packages[packageId].basePrice.toLocaleString()}</p>
+                </div>
+                
+                <div class="config-section">
+                    <h3>Package Includes</h3>
+                    <div style="background-color: #f0f8ff; padding: 1rem; border-radius: 6px;">
+                        <ul style="list-style: none;">
+                            ${packages[packageId].includes.map(item => 
+                                `<li style="padding: 0.3rem 0;"><i class="fas fa-check" style="color: #27ae60;"></i> ${item.name}</li>`
+                            ).join('')}
+                        </ul>
+                    </div>
+                </div>
+                
+                ${packageId === 'platinum' ? `
+                <div class="config-section">
+                    <h3>Customize Microphones</h3>
+                    <div class="config-option">
+                        <label>
+                            Number of Microphones (6-12):
+                        </label>
+                        <input type="number" id="micCount" min="6" max="12" value="6" onchange="updateMicCount()" style="width: 80px;">
+                    </div>
+                    <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Additional microphones: KSh 500 each</p>
+                </div>
+                ` : ''}
+                
+                <div class="config-section">
+                    <h3>Add Additional Equipment</h3>
+                    <div class="config-options">
+                        ${addons.map(addon => `
+                            <div class="config-option">
+                                <label>
+                                    <input type="checkbox" id="${addon.id}" onchange="updateAddon('${addon.id}', ${addon.price})">
+                                    ${addon.name}
+                                </label>
+                                <span>KSh ${addon.price.toLocaleString()}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            // Update price summary
+            updatePriceSummary();
+            
+            // Show modal
+            modal.style.display = 'block';
+        }
+
+        // Update microphone count for platinum package
+        function updateMicCount() {
+            const micInput = document.getElementById('micCount');
+            extraMics = parseInt(micInput.value) || 6;
+            updatePriceSummary();
+        }
+
+        // Update addon selection
+        function updateAddon(addonId, price) {
+            const checkbox = document.getElementById(addonId);
+            if (checkbox.checked) {
+                selectedAddons[addonId] = price;
+            } else {
+                delete selectedAddons[addonId];
+            }
+            updatePriceSummary();
+        }
+
+        // Update price summary
+        function updatePriceSummary() {
+            const priceBreakdown = document.getElementById('priceBreakdown');
+            const totalPrice = document.getElementById('totalPrice');
+            
+            let basePrice = packages[currentPackage].basePrice;
+            let breakdownHTML = '';
+            let total = basePrice;
+            
+            // Base package
+            breakdownHTML += `
+                <div class="price-item">
+                    <span>${packages[currentPackage].name}</span>
+                    <span>KSh ${basePrice.toLocaleString()}</span>
+                </div>
+            `;
+            
+            // Extra microphones for platinum
+            if (currentPackage === 'platinum' && extraMics > 6) {
+                const extraMicCost = (extraMics - 6) * 500;
+                total += extraMicCost;
+                breakdownHTML += `
+                    <div class="price-item">
+                        <span>${extraMics - 6} Extra Microphones</span>
+                        <span>KSh ${extraMicCost.toLocaleString()}</span>
+                    </div>
+                `;
+            }
+            
+            // Addons
+            Object.keys(selectedAddons).forEach(addonId => {
+                const addon = addons.find(a => a.id === addonId);
+                total += selectedAddons[addonId];
+                breakdownHTML += `
+                    <div class="price-item">
+                        <span>${addon.name}</span>
+                        <span>KSh ${selectedAddons[addonId].toLocaleString()}</span>
+                    </div>
+                `;
+            });
+            
+            // Display total
+            priceBreakdown.innerHTML = breakdownHTML;
+            totalPrice.textContent = `KSh ${total.toLocaleString()}`;
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('configModal').style.display = 'none';
+        }
+
+        // Send WhatsApp message
+        function sendWhatsApp() {
+            let message = `Hello Nairobi Event Sound!%0A%0A`;
+            message += `I'm interested in the ${packages[currentPackage].name}.%0A%0A`;
+            message += `Package: ${packages[currentPackage].name}%0A`;
+            message += `Attendee Range: ${packages[currentPackage].attendeeRange}%0A`;
+            
+            if (currentPackage === 'platinum') {
+                message += `Microphones: ${extraMics}%0A`;
+            }
+            
+            if (Object.keys(selectedAddons).length > 0) {
+                message += `Additional Equipment:%0A`;
+                Object.keys(selectedAddons).forEach(addonId => {
+                    const addon = addons.find(a => a.id === addonId);
+                    message += `- ${addon.name}%0A`;
+                });
+            }
+            
+            const total = document.getElementById('totalPrice').textContent;
+            message += `%0AEstimated Total: ${total}%0A%0A`;
+            message += `Please contact me to confirm availability and discuss my event details.`;
+            
+            // Replace with your WhatsApp number
+            const phoneNumber = "254XXXXXXXXX";
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
+            
+            window.open(whatsappURL, '_blank');
+            closeModal();
+        }
+
+        // Header WhatsApp button
+        document.getElementById('header-whatsapp').addEventListener('click', function() {
+            const message = `Hello Nairobi Event Sound! I'd like to inquire about your equipment rental packages.`;
+            const phoneNumber = "254XXXXXXXXX";
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappURL, '_blank');
+        });
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('configModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
