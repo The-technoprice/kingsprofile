@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nairobi Event Equipment Rental</title>
+    <title>Kings Services - Event Equipment Rental Nairobi</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -12,11 +12,12 @@
             --gold: #FFD700;
             --platinum: #E5E4E2;
             --primary: #2c3e50;
-            --secondary: #3498db;
+            --secondary: #e74c3c;
             --light: #ecf0f1;
             --dark: #2c3e50;
             --success: #27ae60;
             --whatsapp: #25D366;
+            --king-purple: #8e44ad;
         }
         
         * {
@@ -60,7 +61,12 @@
         }
         
         .logo i {
-            color: var(--secondary);
+            color: var(--king-purple);
+        }
+        
+        .logo span {
+            color: var(--king-purple);
+            font-weight: 800;
         }
         
         nav ul {
@@ -77,7 +83,7 @@
         }
         
         nav a:hover {
-            color: var(--secondary);
+            color: var(--king-purple);
         }
         
         .whatsapp-btn {
@@ -148,7 +154,7 @@
         }
         
         .btn-primary {
-            background-color: var(--secondary);
+            background-color: var(--king-purple);
             color: white;
         }
         
@@ -174,6 +180,10 @@
             margin-bottom: 0.5rem;
         }
         
+        .section-title p {
+            color: #666;
+        }
+        
         .event-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -187,16 +197,18 @@
             border-radius: 8px;
             padding: 1.5rem;
             text-align: center;
-            transition: transform 0.3s;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--king-purple);
         }
         
         .event-card:hover {
             transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
         }
         
         .event-card i {
             font-size: 2.5rem;
-            color: var(--secondary);
+            color: var(--king-purple);
             margin-bottom: 1rem;
         }
         
@@ -225,10 +237,27 @@
             overflow: hidden;
             box-shadow: 0 5px 15px rgba(0,0,0,0.08);
             transition: transform 0.3s;
+            border-top: 5px solid;
         }
         
         .package-card:hover {
             transform: translateY(-10px);
+        }
+        
+        .bronze {
+            border-top-color: var(--bronze);
+        }
+        
+        .silver {
+            border-top-color: var(--silver);
+        }
+        
+        .gold {
+            border-top-color: var(--gold);
+        }
+        
+        .platinum {
+            border-top-color: var(--platinum);
         }
         
         .package-header {
@@ -305,7 +334,7 @@
         }
         
         .btn-package {
-            background-color: var(--primary);
+            background-color: var(--king-purple);
             color: white;
             border: none;
             padding: 0.8rem 1.5rem;
@@ -317,7 +346,7 @@
         }
         
         .btn-package:hover {
-            background-color: #1a252f;
+            background-color: #6c3483;
         }
         
         /* Configuration Modal */
@@ -331,20 +360,27 @@
             background-color: rgba(0,0,0,0.7);
             z-index: 2000;
             overflow-y: auto;
+            padding: 1rem;
         }
         
         .modal-content {
             background-color: white;
             margin: 2rem auto;
             max-width: 800px;
-            width: 90%;
+            width: 100%;
             border-radius: 10px;
             overflow: hidden;
+            animation: modalOpen 0.3s ease;
+        }
+        
+        @keyframes modalOpen {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
         }
         
         .modal-header {
             padding: 1.5rem;
-            background-color: var(--primary);
+            background-color: var(--king-purple);
             color: white;
             display: flex;
             justify-content: space-between;
@@ -357,6 +393,11 @@
             color: white;
             font-size: 1.5rem;
             cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         
         .modal-body {
@@ -387,6 +428,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            transition: background-color 0.2s;
+        }
+        
+        .config-option:hover {
+            background-color: #e3e8ea;
         }
         
         .config-option label {
@@ -394,11 +440,13 @@
             align-items: center;
             gap: 10px;
             cursor: pointer;
+            flex-grow: 1;
         }
         
         .config-option input[type="checkbox"] {
             width: 18px;
             height: 18px;
+            cursor: pointer;
         }
         
         .config-option input[type="number"] {
@@ -406,6 +454,7 @@
             padding: 0.3rem;
             border: 1px solid #ddd;
             border-radius: 4px;
+            text-align: center;
         }
         
         .price-summary {
@@ -413,7 +462,7 @@
             padding: 1.5rem;
             border-radius: 8px;
             margin-top: 2rem;
-            border-left: 4px solid var(--secondary);
+            border-left: 4px solid var(--king-purple);
         }
         
         .price-item {
@@ -429,7 +478,9 @@
             padding: 1rem 0;
             font-size: 1.5rem;
             font-weight: bold;
-            color: var(--primary);
+            color: var(--king-purple);
+            border-top: 2px solid #ddd;
+            margin-top: 0.5rem;
         }
         
         .modal-footer {
@@ -438,6 +489,8 @@
             justify-content: space-between;
             background-color: #f8f9fa;
             border-top: 1px solid #eee;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
         
         /* WhatsApp CTA */
@@ -464,6 +517,22 @@
             transform: scale(1.1);
         }
         
+        /* Custom Quote Section */
+        .custom-quote {
+            padding: 3rem 1rem;
+            background-color: white;
+        }
+        
+        .custom-quote-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px dashed var(--king-purple);
+        }
+        
         /* Footer */
         footer {
             background-color: var(--primary);
@@ -481,7 +550,7 @@
         
         .footer-section h3 {
             margin-bottom: 1rem;
-            color: var(--secondary);
+            color: var(--king-purple);
         }
         
         .footer-section ul {
@@ -502,6 +571,12 @@
             color: white;
         }
         
+        .contact-info i {
+            color: var(--king-purple);
+            margin-right: 10px;
+            width: 20px;
+        }
+        
         .copyright {
             text-align: center;
             padding-top: 2rem;
@@ -520,6 +595,7 @@
             nav ul {
                 flex-wrap: wrap;
                 justify-content: center;
+                gap: 1rem;
             }
             
             .hero h1 {
@@ -528,6 +604,13 @@
             
             .cta-buttons {
                 flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
             }
             
             .whatsapp-float {
@@ -536,6 +619,14 @@
                 width: 50px;
                 height: 50px;
                 font-size: 1.5rem;
+            }
+            
+            .modal-footer {
+                flex-direction: column;
+            }
+            
+            .modal-footer button {
+                width: 100%;
             }
         }
         
@@ -547,6 +638,14 @@
             .event-grid {
                 grid-template-columns: 1fr;
             }
+            
+            .config-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 1.2rem;
+            }
         }
     </style>
 </head>
@@ -555,14 +654,14 @@
     <header>
         <div class="header-container">
             <div class="logo">
-                <i class="fas fa-volume-up"></i>
-                <span>Nairobi Event Sound</span>
+                <i class="fas fa-crown"></i>
+                <span>KINGS</span> Services
             </div>
             <nav>
                 <ul>
                     <li><a href="#home">Home</a></li>
                     <li><a href="#packages">Packages</a></li>
-                    <li><a href="#events">Event Types</a></li>
+                    <li><a href="#events">Events</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
@@ -575,14 +674,14 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="hero-content">
-            <h1>Professional Event Equipment Rental in Nairobi</h1>
-            <p>Complete sound solutions for graduations, weddings, birthdays, and corporate events. Expert technicians, reliable transport, and transparent pricing.</p>
+            <h1>Kings Services - Premium Event Equipment Rental</h1>
+            <p>Professional sound systems for graduations, weddings, birthdays, and corporate events in Nairobi. Expert technicians, reliable transport, and royal service.</p>
             <div class="cta-buttons">
                 <a href="#packages" class="btn btn-primary">
-                    <i class="fas fa-box-open"></i> View Packages
+                    <i class="fas fa-crown"></i> View Packages
                 </a>
-                <a href="#contact" class="btn btn-secondary">
-                    <i class="fas fa-phone-alt"></i> Get Custom Quote
+                <a href="#custom-quote" class="btn btn-secondary">
+                    <i class="fas fa-sliders-h"></i> Custom Quote
                 </a>
             </div>
         </div>
@@ -592,13 +691,13 @@
     <section class="event-types" id="events">
         <div class="section-title">
             <h2>Events We Serve</h2>
-            <p>Perfect solutions for every occasion</p>
+            <p>Royal treatment for every occasion</p>
         </div>
         <div class="event-grid">
             <div class="event-card">
                 <i class="fas fa-graduation-cap"></i>
                 <h3>Graduations</h3>
-                <p>Crystal clear sound for ceremonies and celebrations</p>
+                <p>Clear sound for ceremonies and celebrations</p>
             </div>
             <div class="event-card">
                 <i class="fas fa-birthday-cake"></i>
@@ -613,7 +712,7 @@
             <div class="event-card">
                 <i class="fas fa-briefcase"></i>
                 <h3>Corporate</h3>
-                <p>Professional setups for conferences and events</p>
+                <p>Professional setups for conferences</p>
             </div>
         </div>
     </section>
@@ -621,7 +720,7 @@
     <!-- Packages Section -->
     <section class="packages" id="packages">
         <div class="section-title">
-            <h2>Service Packages</h2>
+            <h2>Royal Service Packages</h2>
             <p>Choose a package or customize your own</p>
         </div>
         <div class="package-grid">
@@ -637,12 +736,14 @@
                         <li><i class="fas fa-check"></i> 2 Mid Range Speakers</li>
                         <li><i class="fas fa-check"></i> Powered Mixer</li>
                         <li><i class="fas fa-check"></i> 2 Microphones</li>
-                        <li><i class="fas fa-check"></i> Transport in Nairobi</li>
+                        <li><i class="fas fa-check"></i> Nairobi Transport</li>
                         <li><i class="fas fa-check"></i> 1 Technician</li>
                     </ul>
                 </div>
                 <div class="package-footer">
-                    <button class="btn-package" onclick="configurePackage('bronze')">Customize & Book</button>
+                    <button class="btn-package" onclick="configurePackage('bronze')">
+                        <i class="fas fa-cog"></i> Customize Package
+                    </button>
                 </div>
             </div>
 
@@ -663,7 +764,9 @@
                     </ul>
                 </div>
                 <div class="package-footer">
-                    <button class="btn-package" onclick="configurePackage('silver')">Customize & Book</button>
+                    <button class="btn-package" onclick="configurePackage('silver')">
+                        <i class="fas fa-cog"></i> Customize Package
+                    </button>
                 </div>
             </div>
 
@@ -684,7 +787,9 @@
                     </ul>
                 </div>
                 <div class="package-footer">
-                    <button class="btn-package" onclick="configurePackage('gold')">Customize & Book</button>
+                    <button class="btn-package" onclick="configurePackage('gold')">
+                        <i class="fas fa-cog"></i> Customize Package
+                    </button>
                 </div>
             </div>
 
@@ -705,9 +810,26 @@
                     </ul>
                 </div>
                 <div class="package-footer">
-                    <button class="btn-package" onclick="configurePackage('platinum')">Customize & Book</button>
+                    <button class="btn-package" onclick="configurePackage('platinum')">
+                        <i class="fas fa-cog"></i> Customize Package
+                    </button>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Custom Quote Section -->
+    <section class="custom-quote" id="custom-quote">
+        <div class="section-title">
+            <h2>Build Your Custom Package</h2>
+            <p>Mix and match equipment to suit your exact needs</p>
+        </div>
+        <div class="custom-quote-box">
+            <h3 style="color: var(--king-purple); margin-bottom: 1rem;">Need something different?</h3>
+            <p style="margin-bottom: 1.5rem;">Our expert team can create a custom package tailored to your specific event requirements and budget.</p>
+            <button class="btn-package" style="max-width: 300px; margin: 0 auto;" onclick="configureCustom()">
+                <i class="fas fa-tools"></i> Build Custom Package
+            </button>
         </div>
     </section>
 
@@ -729,14 +851,19 @@
                         <!-- Price breakdown will be inserted here -->
                     </div>
                     <div class="price-total">
-                        <span>Total:</span>
+                        <span>Total Package Price:</span>
                         <span id="totalPrice">KSh 0</span>
                     </div>
+                    <p style="font-size: 0.9rem; color: #666; margin-top: 1rem; font-style: italic;">
+                        <i class="fas fa-info-circle"></i> Price includes all equipment, transport within Nairobi, and technician services
+                    </p>
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn-secondary" onclick="closeModal()">Cancel</button>
-                <button class="whatsapp-btn" onclick="sendWhatsApp()">
+                <button class="btn-secondary" onclick="closeModal()" style="background-color: #95a5a6; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 4px; font-weight: 600; cursor: pointer;">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button class="whatsapp-btn" onclick="sendWhatsApp()" style="font-size: 1rem; padding: 0.8rem 1.5rem;">
                     <i class="fab fa-whatsapp"></i> Send Quote Request
                 </button>
             </div>
@@ -747,10 +874,13 @@
     <footer id="contact">
         <div class="footer-content">
             <div class="footer-section">
-                <h3>Contact Us</h3>
-                <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
-                <p><i class="fas fa-phone"></i> +254 7XX XXX XXX</p>
-                <p><i class="fas fa-envelope"></i> info@nairobieventsound.com</p>
+                <h3>Kings Services</h3>
+                <p style="margin-bottom: 1rem;">Premium event equipment rental in Nairobi. Royal service for every occasion.</p>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+                    <p><i class="fas fa-phone"></i> +254 791 276 880</p>
+                    <p><i class="fas fa-envelope"></i> info@kingsservices.co.ke</p>
+                </div>
             </div>
             <div class="footer-section">
                 <h3>Quick Links</h3>
@@ -758,23 +888,24 @@
                     <li><a href="#home">Home</a></li>
                     <li><a href="#packages">Packages</a></li>
                     <li><a href="#events">Event Types</a></li>
-                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#custom-quote">Custom Quote</a></li>
                 </ul>
             </div>
             <div class="footer-section">
                 <h3>Business Hours</h3>
-                <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
-                <p>Saturday: 9:00 AM - 4:00 PM</p>
-                <p>Sunday: Emergency services only</p>
+                <p>Monday - Friday: 7:00 AM - 7:00 PM</p>
+                <p>Saturday: 8:00 AM - 5:00 PM</p>
+                <p>Sunday: By appointment only</p>
+                <p style="margin-top: 1rem; color: var(--king-purple);"><i class="fas fa-bolt"></i> 24/7 Emergency Services Available</p>
             </div>
         </div>
         <div class="copyright">
-            <p>&copy; 2023 Nairobi Event Sound. All rights reserved.</p>
+            <p>&copy; 2023 Kings Services. All rights reserved. | Premium Event Equipment Rental Nairobi</p>
         </div>
     </footer>
 
     <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/254XXXXXXXXX?text=Hi%20Nairobi%20Event%20Sound,%20I'd%20like%20to%20inquire%20about%20equipment%20rental" class="whatsapp-float" target="_blank">
+    <a href="https://wa.me/254791276880?text=Hi%20Kings%20Services,%20I'd%20like%20to%20inquire%20about%20your%20event%20equipment%20rental%20packages" class="whatsapp-float" target="_blank">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -784,13 +915,13 @@
             bronze: {
                 name: "Bronze Package",
                 basePrice: 13500,
-                attendeeRange: "Below 100 people",
+                attendeeRange: "Up to 100 people",
                 includes: [
-                    { name: "2 Mid Range Speakers", quantity: 2, price: 2000 },
-                    { name: "Powered Mixer", quantity: 1, price: 2500 },
-                    { name: "Microphones", quantity: 2, price: 500 },
-                    { name: "Transport in Nairobi", quantity: 1, price: 3500 },
-                    { name: "Technician", quantity: 1, price: 2500 }
+                    { name: "2 Mid Range Speakers", quantity: 2 },
+                    { name: "Powered Mixer", quantity: 1 },
+                    { name: "2 Microphones", quantity: 2 },
+                    { name: "Transport within Nairobi", quantity: 1 },
+                    { name: "1 Technician", quantity: 1 }
                 ],
                 options: []
             },
@@ -799,13 +930,13 @@
                 basePrice: 24000,
                 attendeeRange: "101-300 people",
                 includes: [
-                    { name: "2 Mid Range Speakers", quantity: 2, price: 2000 },
-                    { name: "2 Bass Speakers", quantity: 2, price: 3500 },
-                    { name: "4 Microphones", quantity: 4, price: 500 },
-                    { name: "Powered Mixer", quantity: 1, price: 2500 },
-                    { name: "Amplifier", quantity: 1, price: 2500 },
-                    { name: "Transport in Nairobi", quantity: 1, price: 3500 },
-                    { name: "Technician", quantity: 1, price: 2500 }
+                    { name: "2 Mid Range Speakers", quantity: 2 },
+                    { name: "2 Bass Speakers", quantity: 2 },
+                    { name: "4 Microphones", quantity: 4 },
+                    { name: "Powered Mixer", quantity: 1 },
+                    { name: "Amplifier", quantity: 1 },
+                    { name: "Transport within Nairobi", quantity: 1 },
+                    { name: "1 Technician", quantity: 1 }
                 ],
                 options: []
             },
@@ -814,70 +945,91 @@
                 basePrice: 36500,
                 attendeeRange: "301-500 people",
                 includes: [
-                    { name: "2 Mid Range Speakers", quantity: 2, price: 2000 },
-                    { name: "2 Monitor Speakers", quantity: 2, price: 2000 },
-                    { name: "2 Bass Speakers", quantity: 2, price: 3500 },
-                    { name: "4 Microphones", quantity: 4, price: 500 },
-                    { name: "2 Amplifiers", quantity: 2, price: 2500 },
-                    { name: "24-Channel Mixer", quantity: 1, price: 4000 },
-                    { name: "Power Sequencer", quantity: 1, price: 1000 },
-                    { name: "Equalizer", quantity: 1, price: 1000 },
-                    { name: "Transport in Nairobi", quantity: 1, price: 3500 },
-                    { name: "Technicians", quantity: 2, price: 2500 }
+                    { name: "2 Mid Range Speakers", quantity: 2 },
+                    { name: "2 Monitor Speakers", quantity: 2 },
+                    { name: "2 Bass Speakers", quantity: 2 },
+                    { name: "4 Microphones", quantity: 4 },
+                    { name: "2 Amplifiers", quantity: 2 },
+                    { name: "24-Channel Mixer", quantity: 1 },
+                    { name: "Power Sequencer", quantity: 1 },
+                    { name: "Equalizer", quantity: 1 },
+                    { name: "Transport within Nairobi", quantity: 1 },
+                    { name: "2 Technicians", quantity: 2 }
                 ],
                 options: []
             },
             platinum: {
                 name: "Platinum Package",
                 basePrice: 60500,
-                attendeeRange: "501+ people",
+                attendeeRange: "500+ people",
                 includes: [
-                    { name: "4 Midrange Linear Array", quantity: 1, price: 12000 },
-                    { name: "2 Bass Speakers", quantity: 2, price: 3500 },
-                    { name: "4 Mid Range Speakers", quantity: 4, price: 2000 },
-                    { name: "2 Monitor Speakers", quantity: 2, price: 2000 },
-                    { name: "Power Sequencer", quantity: 1, price: 1000 },
-                    { name: "2 Amplifiers", quantity: 2, price: 2500 },
-                    { name: "Mixer", quantity: 1, price: 4000 },
-                    { name: "6 Microphones", quantity: 6, price: 500 },
-                    { name: "Transport in Nairobi", quantity: 1, price: 3500 },
-                    { name: "2 Technicians", quantity: 2, price: 2500 },
-                    { name: "Backup Generator", quantity: 1, price: 4000 }
+                    { name: "4 Midrange Linear Array", quantity: 1 },
+                    { name: "2 Bass Speakers", quantity: 2 },
+                    { name: "4 Mid Range Speakers", quantity: 4 },
+                    { name: "2 Monitor Speakers", quantity: 2 },
+                    { name: "Power Sequencer", quantity: 1 },
+                    { name: "2 Amplifiers", quantity: 2 },
+                    { name: "Mixer", quantity: 1 },
+                    { name: "6 Microphones", quantity: 6 },
+                    { name: "Transport within Nairobi", quantity: 1 },
+                    { name: "2 Technicians", quantity: 2 },
+                    { name: "Backup Generator", quantity: 1 }
                 ],
                 options: [
-                    { name: "Extra Microphones (6-12 total)", type: "range", min: 6, max: 12, current: 6, price: 500, id: "extraMics" }
+                    { name: "Extra Microphones (6-12 total)", type: "range", min: 6, max: 12, current: 6, pricePerUnit: 500, id: "extraMics" }
                 ]
+            },
+            custom: {
+                name: "Custom Package",
+                basePrice: 0,
+                attendeeRange: "Any size",
+                includes: [],
+                options: []
             }
         };
 
         // Addon options available for all packages
         const addons = [
-            { name: "Drums with Microphones", price: 5000, id: "drumsWithMics" },
-            { name: "Drums without Microphones", price: 3500, id: "drumsWithoutMics" },
-            { name: "Yamaha MODX8 Keyboard", price: 15000, id: "modx8" },
-            { name: "Roland RD-2000 Keyboard", price: 8000, id: "roland" },
-            { name: "Motif XF8 Keyboard", price: 10000, id: "motif" },
-            { name: "Digital Mixer", price: 15000, id: "digitalMixer" },
-            { name: "Sound Engineer", price: 5000, id: "engineer" },
-            { name: "Bass Combo", price: 3500, id: "bassCombo" },
-            { name: "Solo Combo", price: 3500, id: "soloCombo" },
-            { name: "Bass Guitar", price: 2500, id: "bassGuitar" },
-            { name: "Solo Guitar", price: 2500, id: "soloGuitar" },
-            { name: "Snake Cable", price: 5000, id: "snakeCable" },
-            { name: "Extra Technician", price: 2500, id: "extraTech" },
-            { name: "Backup Generator", price: 4000, id: "extraGenerator" }
+            { name: "Extra Microphone", price: 500, id: "addonMic", category: "sound" },
+            { name: "Extra Mid Range Speaker", price: 2000, id: "addonMidRange", category: "sound" },
+            { name: "Extra Bass Speaker", price: 3500, id: "addonBass", category: "sound" },
+            { name: "Extra Technician", price: 2500, id: "addonTech", category: "service" },
+            { name: "Backup Generator", price: 4000, id: "addonGenerator", category: "power", note: "Client supplies fuel" },
+            { name: "Drums with Microphones", price: 5000, id: "drumsWithMics", category: "backline" },
+            { name: "Drums without Microphones", price: 3500, id: "drumsWithoutMics", category: "backline" },
+            { name: "Yamaha MODX8 Keyboard", price: 15000, id: "modx8", category: "backline" },
+            { name: "Roland RD-2000 Keyboard", price: 8000, id: "roland", category: "backline" },
+            { name: "Motif XF8 Keyboard", price: 10000, id: "motif", category: "backline" },
+            { name: "Digital Mixer", price: 15000, id: "digitalMixer", category: "sound" },
+            { name: "Sound Engineer", price: 5000, id: "engineer", category: "service" },
+            { name: "Bass Combo", price: 3500, id: "bassCombo", category: "backline" },
+            { name: "Solo Combo", price: 3500, id: "soloCombo", category: "backline" },
+            { name: "Bass Guitar", price: 2500, id: "bassGuitar", category: "backline" },
+            { name: "Solo Guitar", price: 2500, id: "soloGuitar", category: "backline" },
+            { name: "Snake Cable", price: 5000, id: "snakeCable", category: "accessories" }
         ];
+
+        // Group addons by category for display
+        const addonCategories = {
+            sound: "Sound Equipment",
+            backline: "Backline Instruments",
+            service: "Services",
+            power: "Power Solutions",
+            accessories: "Accessories"
+        };
 
         // Current configuration state
         let currentPackage = null;
         let selectedAddons = {};
-        let extraMics = 0;
+        let extraMics = 6;
+        let isCustomPackage = false;
 
-        // Open configuration modal
+        // Open configuration modal for standard packages
         function configurePackage(packageId) {
             currentPackage = packageId;
             selectedAddons = {};
-            extraMics = 6; // Default for platinum
+            extraMics = 6;
+            isCustomPackage = false;
             
             const modal = document.getElementById('configModal');
             const modalTitle = document.getElementById('modalTitle');
@@ -886,25 +1038,26 @@
             modalTitle.textContent = `Customize ${packages[packageId].name}`;
             
             // Build configuration content
-            configContent.innerHTML = `
+            let configHTML = `
                 <div class="config-section">
                     <h3>Package Details</h3>
                     <p><strong>Attendee Range:</strong> ${packages[packageId].attendeeRange}</p>
-                    <p><strong>Base Price:</strong> KSh ${packages[packageId].basePrice.toLocaleString()}</p>
-                </div>
-                
-                <div class="config-section">
-                    <h3>Package Includes</h3>
-                    <div style="background-color: #f0f8ff; padding: 1rem; border-radius: 6px;">
+                    <p><strong>Base Package Price:</strong> KSh ${packages[packageId].basePrice.toLocaleString()}</p>
+                    <div style="background-color: #f0f8ff; padding: 1rem; border-radius: 6px; margin-top: 1rem;">
+                        <p style="font-weight: bold; margin-bottom: 0.5rem; color: var(--king-purple);"><i class="fas fa-crown"></i> Package Includes:</p>
                         <ul style="list-style: none;">
                             ${packages[packageId].includes.map(item => 
-                                `<li style="padding: 0.3rem 0;"><i class="fas fa-check" style="color: #27ae60;"></i> ${item.name}</li>`
+                                `<li style="padding: 0.3rem 0; display: flex; align-items: center; gap: 8px;">
+                                    <i class="fas fa-check" style="color: #27ae60;"></i> ${item.name}
+                                </li>`
                             ).join('')}
                         </ul>
                     </div>
-                </div>
-                
-                ${packageId === 'platinum' ? `
+                </div>`;
+            
+            // Add microphone customization for platinum
+            if (packageId === 'platinum') {
+                configHTML += `
                 <div class="config-section">
                     <h3>Customize Microphones</h3>
                     <div class="config-option">
@@ -913,31 +1066,131 @@
                         </label>
                         <input type="number" id="micCount" min="6" max="12" value="6" onchange="updateMicCount()" style="width: 80px;">
                     </div>
-                    <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Additional microphones: KSh 500 each</p>
-                </div>
-                ` : ''}
-                
-                <div class="config-section">
-                    <h3>Add Additional Equipment</h3>
-                    <div class="config-options">
-                        ${addons.map(addon => `
-                            <div class="config-option">
-                                <label>
-                                    <input type="checkbox" id="${addon.id}" onchange="updateAddon('${addon.id}', ${addon.price})">
-                                    ${addon.name}
-                                </label>
-                                <span>KSh ${addon.price.toLocaleString()}</span>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
+                    <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;"><i class="fas fa-info-circle"></i> Base package includes 6 microphones</p>
+                </div>`;
+            }
+            
+            // Add addons section
+            configHTML += buildAddonsSection();
+            
+            configContent.innerHTML = configHTML;
             
             // Update price summary
             updatePriceSummary();
             
             // Show modal
             modal.style.display = 'block';
+        }
+
+        // Configure custom package from scratch
+        function configureCustom() {
+            currentPackage = 'custom';
+            selectedAddons = {};
+            extraMics = 0;
+            isCustomPackage = true;
+            
+            const modal = document.getElementById('configModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const configContent = document.getElementById('configContent');
+            
+            modalTitle.textContent = "Build Your Custom Package";
+            
+            // Build configuration content for custom package
+            let configHTML = `
+                <div class="config-section">
+                    <h3>Select Your Equipment</h3>
+                    <p style="margin-bottom: 1rem;">Choose the exact equipment you need for your event:</p>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Event Size (Number of People):</label>
+                        <input type="number" id="attendeeCount" min="1" max="2000" value="100" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" onchange="updatePriceSummary()">
+                    </div>
+                    
+                    <div style="background-color: #fff8e1; padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem; border-left: 4px solid #ffc107;">
+                        <p style="font-weight: bold; color: #e65100; margin-bottom: 0.5rem;"><i class="fas fa-lightbulb"></i> Recommendation:</p>
+                        <p id="packageRecommendation" style="font-size: 0.9rem;">For 100 people, we recommend starting with the Bronze package equipment.</p>
+                    </div>
+                </div>`;
+            
+            // Add essential services
+            configHTML += `
+                <div class="config-section">
+                    <h3>Essential Services</h3>
+                    <div class="config-options">
+                        <div class="config-option">
+                            <label>
+                                <input type="checkbox" id="transport" checked onchange="updateAddon('transport', 3500)">
+                                Transport within Nairobi
+                            </label>
+                            <span>KSh 3,500</span>
+                        </div>
+                        <div class="config-option">
+                            <label>
+                                <input type="checkbox" id="technician" checked onchange="updateAddon('technician', 2500)">
+                                1 Technician (setup & operation)
+                            </label>
+                            <span>KSh 2,500</span>
+                        </div>
+                        <div class="config-option">
+                            <label>
+                                <input type="checkbox" id="extraTech" onchange="updateAddon('extraTech', 2500)">
+                                Extra Technician
+                            </label>
+                            <span>KSh 2,500</span>
+                        </div>
+                    </div>
+                </div>`;
+            
+            // Add addons section
+            configHTML += buildAddonsSection(true);
+            
+            configContent.innerHTML = configHTML;
+            
+            // Update price summary
+            updatePriceSummary();
+            
+            // Show modal
+            modal.style.display = 'block';
+        }
+
+        // Build addons section HTML
+        function buildAddonsSection(forCustom = false) {
+            let html = `<div class="config-section">
+                <h3>Additional Equipment & Services</h3>
+                <p style="margin-bottom: 1rem; color: #666; font-size: 0.9rem;">Select any additional equipment you need:</p>`;
+            
+            // Group addons by category
+            for (const [categoryKey, categoryName] of Object.entries(addonCategories)) {
+                const categoryAddons = addons.filter(addon => addon.category === categoryKey);
+                
+                if (categoryAddons.length > 0) {
+                    html += `<h4 style="margin: 1rem 0 0.5rem 0; color: var(--king-purple);">${categoryName}</h4>`;
+                    html += `<div class="config-options">`;
+                    
+                    categoryAddons.forEach(addon => {
+                        // Skip items already included in packages for non-custom config
+                        if (!forCustom && addon.id === "addonGenerator" && currentPackage === "platinum") {
+                            // Generator already included in platinum
+                            return;
+                        }
+                        
+                        html += `
+                            <div class="config-option">
+                                <label>
+                                    <input type="checkbox" id="${addon.id}" onchange="updateAddon('${addon.id}', ${addon.price})">
+                                    ${addon.name}
+                                    ${addon.note ? `<span style="display: block; font-size: 0.8rem; color: #666; font-style: italic;">${addon.note}</span>` : ''}
+                                </label>
+                                <span>KSh ${addon.price.toLocaleString()}</span>
+                            </div>`;
+                    });
+                    
+                    html += `</div>`;
+                }
+            }
+            
+            html += `</div>`;
+            return html;
         }
 
         // Update microphone count for platinum package
@@ -950,10 +1203,12 @@
         // Update addon selection
         function updateAddon(addonId, price) {
             const checkbox = document.getElementById(addonId);
-            if (checkbox.checked) {
-                selectedAddons[addonId] = price;
-            } else {
-                delete selectedAddons[addonId];
+            if (checkbox) {
+                if (checkbox.checked) {
+                    selectedAddons[addonId] = price;
+                } else {
+                    delete selectedAddons[addonId];
+                }
             }
             updatePriceSummary();
         }
@@ -963,17 +1218,37 @@
             const priceBreakdown = document.getElementById('priceBreakdown');
             const totalPrice = document.getElementById('totalPrice');
             
-            let basePrice = packages[currentPackage].basePrice;
+            let basePrice = isCustomPackage ? 0 : packages[currentPackage].basePrice;
             let breakdownHTML = '';
             let total = basePrice;
             
-            // Base package
-            breakdownHTML += `
-                <div class="price-item">
-                    <span>${packages[currentPackage].name}</span>
-                    <span>KSh ${basePrice.toLocaleString()}</span>
-                </div>
-            `;
+            // For custom packages, update recommendation based on attendee count
+            if (isCustomPackage) {
+                const attendeeInput = document.getElementById('attendeeCount');
+                const attendeeCount = attendeeInput ? parseInt(attendeeInput.value) || 100 : 100;
+                const recommendation = document.getElementById('packageRecommendation');
+                
+                if (recommendation) {
+                    if (attendeeCount < 100) {
+                        recommendation.textContent = "For " + attendeeCount + " people, we recommend starting with the Bronze package equipment.";
+                    } else if (attendeeCount >= 100 && attendeeCount <= 300) {
+                        recommendation.textContent = "For " + attendeeCount + " people, we recommend starting with the Silver package equipment.";
+                    } else if (attendeeCount > 300 && attendeeCount <= 500) {
+                        recommendation.textContent = "For " + attendeeCount + " people, we recommend starting with the Gold package equipment.";
+                    } else {
+                        recommendation.textContent = "For " + attendeeCount + " people, we recommend starting with the Platinum package equipment.";
+                    }
+                }
+            }
+            
+            // Base package price
+            if (!isCustomPackage) {
+                breakdownHTML += `
+                    <div class="price-item">
+                        <span>${packages[currentPackage].name}</span>
+                        <span>KSh ${basePrice.toLocaleString()}</span>
+                    </div>`;
+            }
             
             // Extra microphones for platinum
             if (currentPackage === 'platinum' && extraMics > 6) {
@@ -983,21 +1258,66 @@
                     <div class="price-item">
                         <span>${extraMics - 6} Extra Microphones</span>
                         <span>KSh ${extraMicCost.toLocaleString()}</span>
-                    </div>
-                `;
+                    </div>`;
             }
             
-            // Addons
+            // Addons for custom package (transport and technician)
+            if (isCustomPackage) {
+                // Check if transport is selected
+                const transportCheckbox = document.getElementById('transport');
+                if (transportCheckbox && transportCheckbox.checked) {
+                    total += 3500;
+                    breakdownHTML += `
+                        <div class="price-item">
+                            <span>Transport within Nairobi</span>
+                            <span>KSh 3,500</span>
+                        </div>`;
+                }
+                
+                // Check if technician is selected
+                const techCheckbox = document.getElementById('technician');
+                if (techCheckbox && techCheckbox.checked) {
+                    total += 2500;
+                    breakdownHTML += `
+                        <div class="price-item">
+                            <span>1 Technician</span>
+                            <span>KSh 2,500</span>
+                        </div>`;
+                }
+            }
+            
+            // Addons from the addons list
             Object.keys(selectedAddons).forEach(addonId => {
                 const addon = addons.find(a => a.id === addonId);
-                total += selectedAddons[addonId];
-                breakdownHTML += `
-                    <div class="price-item">
-                        <span>${addon.name}</span>
-                        <span>KSh ${selectedAddons[addonId].toLocaleString()}</span>
-                    </div>
-                `;
+                if (addon) {
+                    total += selectedAddons[addonId];
+                    breakdownHTML += `
+                        <div class="price-item">
+                            <span>${addon.name}</span>
+                            <span>KSh ${selectedAddons[addonId].toLocaleString()}</span>
+                        </div>`;
+                } else if (addonId === 'transport') {
+                    // Already handled above for custom packages
+                } else if (addonId === 'technician') {
+                    // Already handled above for custom packages
+                } else if (addonId === 'extraTech') {
+                    total += selectedAddons[addonId];
+                    breakdownHTML += `
+                        <div class="price-item">
+                            <span>Extra Technician</span>
+                            <span>KSh ${selectedAddons[addonId].toLocaleString()}</span>
+                        </div>`;
+                }
             });
+            
+            // If no items selected (custom package), show message
+            if (breakdownHTML === '' && isCustomPackage) {
+                breakdownHTML = `
+                    <div class="price-item">
+                        <span>No equipment selected yet</span>
+                        <span>KSh 0</span>
+                    </div>`;
+            }
             
             // Display total
             priceBreakdown.innerHTML = breakdownHTML;
@@ -1011,29 +1331,60 @@
 
         // Send WhatsApp message
         function sendWhatsApp() {
-            let message = `Hello Nairobi Event Sound!%0A%0A`;
-            message += `I'm interested in the ${packages[currentPackage].name}.%0A%0A`;
-            message += `Package: ${packages[currentPackage].name}%0A`;
-            message += `Attendee Range: ${packages[currentPackage].attendeeRange}%0A`;
+            let message = `Hello Kings Services!%0A%0A`;
             
-            if (currentPackage === 'platinum') {
-                message += `Microphones: ${extraMics}%0A`;
+            if (isCustomPackage) {
+                const attendeeInput = document.getElementById('attendeeCount');
+                const attendeeCount = attendeeInput ? parseInt(attendeeInput.value) || 100 : 100;
+                
+                message += `I'd like a custom quote for an event with ${attendeeCount} people.%0A%0A`;
+                message += `Selected Equipment & Services:%0A`;
+                
+                // Check for transport
+                const transportCheckbox = document.getElementById('transport');
+                if (transportCheckbox && transportCheckbox.checked) {
+                    message += `- Transport within Nairobi%0A`;
+                }
+                
+                // Check for technician
+                const techCheckbox = document.getElementById('technician');
+                if (techCheckbox && techCheckbox.checked) {
+                    message += `- 1 Technician%0A`;
+                }
+                
+                // Extra technician
+                if (selectedAddons['extraTech']) {
+                    message += `- Extra Technician%0A`;
+                }
+            } else {
+                message += `I'm interested in the ${packages[currentPackage].name}.%0A%0A`;
+                message += `Package: ${packages[currentPackage].name}%0A`;
+                message += `Attendee Range: ${packages[currentPackage].attendeeRange}%0A`;
+                
+                if (currentPackage === 'platinum') {
+                    message += `Microphones: ${extraMics}%0A`;
+                }
             }
             
+            // Add selected addons
             if (Object.keys(selectedAddons).length > 0) {
-                message += `Additional Equipment:%0A`;
+                if (!isCustomPackage) message += `Additional Equipment:%0A`;
+                
                 Object.keys(selectedAddons).forEach(addonId => {
                     const addon = addons.find(a => a.id === addonId);
-                    message += `- ${addon.name}%0A`;
+                    if (addon) {
+                        message += `- ${addon.name}%0A`;
+                    } else if (addonId === 'extraTech') {
+                        message += `- Extra Technician%0A`;
+                    }
                 });
             }
             
             const total = document.getElementById('totalPrice').textContent;
             message += `%0AEstimated Total: ${total}%0A%0A`;
-            message += `Please contact me to confirm availability and discuss my event details.`;
+            message += `Please contact me to discuss availability and finalize the booking.`;
             
-            // Replace with your WhatsApp number
-            const phoneNumber = "254XXXXXXXXX";
+            const phoneNumber = "254791276880";
             const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
             
             window.open(whatsappURL, '_blank');
@@ -1042,8 +1393,8 @@
 
         // Header WhatsApp button
         document.getElementById('header-whatsapp').addEventListener('click', function() {
-            const message = `Hello Nairobi Event Sound! I'd like to inquire about your equipment rental packages.`;
-            const phoneNumber = "254XXXXXXXXX";
+            const message = `Hello Kings Services! I'd like to inquire about your event equipment rental packages.`;
+            const phoneNumber = "254791276880";
             const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
             window.open(whatsappURL, '_blank');
         });
@@ -1071,6 +1422,11 @@
                     });
                 }
             });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("Kings Services website loaded successfully!");
         });
     </script>
 </body>
